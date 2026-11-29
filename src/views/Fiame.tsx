@@ -1,6 +1,16 @@
-import { CalendarDays, Check, HeartPulse, Leaf, MapPin, Play, Ticket, Trophy } from "lucide-react";
+import {
+  CalendarDays,
+  Check,
+  ChevronDown,
+  HeartPulse,
+  Leaf,
+  MapPin,
+  Play,
+  Ticket,
+  Trophy,
+} from "lucide-react";
 import { AgendaCmMark, ButtonLink, PageHero, Section } from "@/components/site/ui";
-import { COMMON, EXHIBIT, FIAME, REMINDER } from "@/site/content";
+import { COMMON, EXHIBIT, FIAME, PROGRAMME, REMINDER, slotTime } from "@/site/content";
 import { pagePath } from "@/site/pages";
 import { registerLink, SSA, type Lang } from "@/site/ssa";
 import { typo } from "@/site/typo";
@@ -138,19 +148,90 @@ export function Fiame({ lang }: { lang: Lang }) {
         </ul>
       </Section>
 
-      {/* Day by day: the days SSA has given, then one line (SSA 21/11) */}
-      <Section title={FIAME.daysTitle[lang]}>
-        <ol className="mx-auto grid max-w-3xl gap-3">
-          {FIAME.days.map((d) => (
-            <li key={d.day.fr} className="rounded-2xl p-5 ring-1 ring-line">
-              <h3 className="font-bold text-brand">{d.day[lang]}</h3>
-              <p className="mt-1">{d.body[lang]}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mx-auto mt-4 max-w-3xl rounded-2xl bg-brand-soft p-5 text-center font-semibold text-brand-deep">
-          {FIAME.daysSoon[lang]}
+      {/* Detailed programme (SSA's PDF, founder 29/11): one fold per day,
+          the first one open; <details> works without JavaScript */}
+      <Section id="programme" title={PROGRAMME.title[lang]} intro={PROGRAMME.intro[lang]}>
+        <p className="mx-auto mb-5 flex max-w-3xl items-start gap-3 rounded-2xl bg-brand-soft p-4 font-semibold text-brand-deep">
+          <HeartPulse className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden />
+          {PROGRAMME.everyDay[lang]}
         </p>
+        <div className="mx-auto grid max-w-3xl gap-3">
+          {PROGRAMME.days.map((d, i) => (
+            <details
+              key={d.date.fr}
+              open={i === 0}
+              className="group overflow-hidden rounded-2xl bg-white ring-1 ring-line"
+            >
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3">
+                <span>
+                  <span className="block font-extrabold text-brand-deep">{d.date[lang]}</span>
+                  <span className="block text-sm font-semibold text-brand">{d.theme[lang]}</span>
+                </span>
+                <ChevronDown
+                  className="h-5 w-5 shrink-0 text-brand transition-transform group-open:rotate-180"
+                  aria-hidden
+                />
+              </summary>
+              <ol className="divide-y divide-line border-t border-line">
+                {d.slots.map((s) => (
+                  <li
+                    key={s.from + s.title.fr}
+                    className="grid gap-1 px-5 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4"
+                  >
+                    <p className="whitespace-nowrap font-bold text-brand">{slotTime(s, lang)}</p>
+                    <div>
+                      <p>{s.title[lang]}</p>
+                      {s.by && <p className="mt-0.5 text-sm italic text-muted">{s.by[lang]}</p>}
+                      {s.items && (
+                        <ul className="mt-2 grid gap-1">
+                          {s.items.map((it) => (
+                            <li key={it.fr} className="flex gap-2">
+                              <Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden />
+                              <span>{it[lang]}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ))}
+        </div>
+
+        <div className="mx-auto mt-8 grid max-w-3xl gap-5 md:grid-cols-2">
+          <div className="rounded-2xl bg-brand-soft p-5">
+            <h3 className="font-extrabold text-brand-deep">{PROGRAMME.permanentTitle[lang]}</h3>
+            <ul className="mt-3 grid gap-2">
+              {PROGRAMME.permanent.map((a) => (
+                <li key={a.fr} className="flex gap-2">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden />
+                  <span>{a[lang]}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <details className="group rounded-2xl bg-white ring-1 ring-line">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 font-extrabold text-brand-deep">
+              <span className="flex items-center gap-2">
+                <Trophy className="h-5 w-5 text-brand" aria-hidden /> {PROGRAMME.awardsTitle[lang]}
+              </span>
+              <ChevronDown
+                className="h-5 w-5 shrink-0 text-brand transition-transform group-open:rotate-180"
+                aria-hidden
+              />
+            </summary>
+            <ul className="grid gap-2 px-5 pb-5">
+              {PROGRAMME.awards.map((a) => (
+                <li key={a.fr} className="flex gap-2">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden />
+                  <span>{a[lang]}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
       </Section>
 
       {/* SSA's videos: a still and a link to YouTube, no player (weight) */}

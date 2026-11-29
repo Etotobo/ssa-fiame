@@ -1,4 +1,4 @@
-import { Mail, MessageCircle } from "lucide-react";
+import { Check, Mail, MessageCircle } from "lucide-react";
 import { AgendaCmLogo, ButtonLink, PageHero, Section, Steps, cx } from "@/components/site/ui";
 import {
   PACK_NAME,
@@ -7,6 +7,7 @@ import {
   PARTNER_LIST,
   PARTNERS,
   partnerMessage,
+  SPONSOR,
 } from "@/site/content";
 import { mailLink, SSA, waLink, type Lang } from "@/site/ssa";
 
@@ -21,6 +22,53 @@ export function Partners({ lang }: { lang: Lang }) {
   return (
     <>
       <PageHero title={PARTNERS.title[lang]} intro={PARTNERS.intro[lang]} />
+
+      {/* « Parrain officiel : APQHSE » (founder 29/11): the visual, its five
+          points as text; the logo slot shows the name until SPONSOR.logo */}
+      <Section id="parrain" tone="soft" title={SPONSOR.title[lang]} intro={SPONSOR.intro[lang]}>
+        <div className="mx-auto grid max-w-5xl items-start gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <img
+            src="/sites/ssa/parrainage-apqhse.webp"
+            alt={SPONSOR.visualAlt[lang]}
+            width={820}
+            height={1025}
+            loading="lazy"
+            className="mx-auto w-full max-w-md rounded-xl shadow-xl"
+          />
+          <div>
+            <div className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-line">
+              <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-line">
+                {SPONSOR.logo ? (
+                  <img
+                    src={`/sites/ssa/partenaires/${SPONSOR.logo}.webp`}
+                    alt={SPONSOR.name[lang]}
+                    className="max-h-16 max-w-full object-contain"
+                  />
+                ) : (
+                  <span className="text-xl font-extrabold tracking-wide text-brand-deep">
+                    {SPONSOR.name[lang]}
+                  </span>
+                )}
+              </div>
+              <div>
+                <p className="text-lg font-extrabold text-brand-deep">{SPONSOR.name[lang]}</p>
+                <p className="text-sm text-muted">{SPONSOR.fullName[lang]}</p>
+              </div>
+            </div>
+            <h3 className="mt-6 font-bold uppercase tracking-wide text-brand">
+              {SPONSOR.supportTitle[lang]}
+            </h3>
+            <ul className="mt-3 grid gap-2">
+              {SPONSOR.support.map((s) => (
+                <li key={s.fr} className="flex gap-2">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden />
+                  <span>{s[lang]}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
 
       {/* One card per pack (phones scroll down, computers see 4 columns) */}
       <Section>

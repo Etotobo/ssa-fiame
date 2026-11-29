@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { langOf, pageAt, pagePath, NAV_ORDER } from "./pages";
 import {
-  ALL_STANDS,
   BOOK,
+  bookMessage,
   COMMON,
   EXHIBIT,
   FIAME,
@@ -11,8 +11,12 @@ import {
   fcfa,
   PARTNER_LIST,
   partnerMessage,
+  PROGRAMME,
   REMINDER,
+  slotTime,
+  SPONSOR,
   standMessage,
+  standOption,
   STANDS,
   SECTORS,
 } from "./content";
@@ -37,23 +41,32 @@ describe("SSA site settings", () => {
     expect(langOf("/english")).toBe("fr");
   });
 
-  it("stands: the 28/10 poster, Type 3 ready but hidden; message as in the texts", () => {
-    expect(STANDS.map((x) => x.type)).toEqual([1, 2, 4, 5, 6]);
-    // Type 3 (SSA 21/11) between 2 and 4, hidden while its figures are missing
-    expect(ALL_STANDS.map((x) => x.type)).toEqual([1, 2, 3, 4, 5, 6]);
-    for (const s of ALL_STANDS) {
-      if (s.price === 0 || s.size === 0) expect(s.hidden).toBe(true);
-    }
+  it("stands: five types numbered 1 to 5 (founder 29/11); message as in the texts", () => {
+    expect(STANDS.map((x) => x.type)).toEqual([1, 2, 3, 4, 5]);
+    expect(STANDS.map((x) => [x.size, x.price])).toEqual([
+      [9, 75000],
+      [9, 50000],
+      [6, 50000],
+      [4, 35000],
+      [2, 20000],
+    ]);
     for (const s of STANDS) expect(s.price > 0 && s.size > 0 && s.included.fr !== "").toBe(true);
     expect(fcfa(35000, "en")).toBe("35,000 FCFA");
-    expect(fcfa(35000, "fr")).toBe("35 000 FCFA");
-    const s = STANDS.find((x) => x.type === 4)!;
+    expect(fcfa(35000, "fr")).toBe("35\u202f000 FCFA");
+    const s = STANDS.find((x) => x.type === 3)!;
     expect(standMessage(s, SECTORS[1]!.fr, "fr")).toBe(
-      "Bonjour, je souhaite réserver un stand pour la FIAME 2027. Type de stand : Type 4 (6 m², 50 000 FCFA). Secteur : Énergie. Mon entreprise ou organisation : ",
+      "Bonjour, je souhaite réserver un stand pour la FIAME 2027. Type de stand : Type 3 (6 m², 50\u202f000 FCFA). Secteur : Énergie. Mon entreprise ou organisation : ",
     );
     expect(standMessage(s, SECTORS[1]!.en, "en")).toMatch(
-      /^Hello, I would like to book a stand at FIAME 2027\. Stand type: Type 4 \(6 m², 50,000 FCFA\)\. Sector: Energy\./,
+      /^Hello, I would like to book a stand at FIAME 2027\. Stand type: Type 3 \(6 m², 50,000 FCFA\)\. Sector: Energy\./,
     );
+    // never a sixth type nor « T3 » in what a visitor reads or sends
+    for (const st of STANDS) {
+      for (const l of ["fr", "en"] as const) {
+        const texts = [standOption(st, l), standMessage(st, "x", l), st.included[l]];
+        for (const x of texts) expect(x).not.toMatch(/\bT3\b|Type\s6/);
+      }
+    }
   });
 
   it("WhatsApp, catalogue and registration links; no map link until SSA sends one", () => {
@@ -129,14 +142,59 @@ describe("SSA site settings", () => {
       "Meilleur projet écologique de la FIAME",
     ]);
     expect(FIAME.highlights).toHaveLength(6);
-    expect(nb(FIAME.daysSoon.fr)).toBe("Programme détaillé jour par jour bientôt disponible");
   });
 
-  it("magazine extracts in page order; the book stays hidden until SSA agrees", () => {
+  it("detailed programme (SSA's PDF of 24/11): five days, times, closing gala", () => {
+    const nb = (x: string) => x.replace(/[\u00a0\u202f]/g, " ");
+    expect(PROGRAMME.days.map((d) => nb(d.date.fr))).toEqual([
+      "Mardi 1er juin 2027",
+      "Mercredi 2 juin 2027",
+      "Jeudi 3 juin 2027",
+      "Vendredi 4 juin 2027",
+      "Samedi 5 juin 2027",
+    ]);
+    expect(PROGRAMME.days.map((d) => d.slots.length)).toEqual([5, 7, 8, 8, 3]);
+    // every slot has a time span in the right order
+    for (const d of PROGRAMME.days) {
+      for (const s of d.slots) {
+        expect(s.from).toMatch(/^\d\d:\d\d$/);
+        expect(s.to > s.from).toBe(true);
+      }
+    }
+    const day1 = PROGRAMME.days[0]!;
+    expect(nb(slotTime(day1.slots[0]!, "fr"))).toBe("8 h – 9 h");
+    expect(slotTime(day1.slots[0]!, "en")).toBe("08:00–09:00");
+    expect(nb(slotTime(PROGRAMME.days[1]!.slots[5]!, "fr"))).toBe("14 h 30 – 15 h 30");
+    const day5 = PROGRAMME.days[4]!;
+    expect(day5.slots[0]!.from).toBe("06:00");
+    expect(day5.slots[2]!.items).toHaveLength(5);
+    expect(PROGRAMME.awards).toHaveLength(15);
+    expect(PROGRAMME.permanent).toHaveLength(6);
+    expect(nb(PROGRAMME.everyDay.fr)).toContain("dépistage gratuit");
+  });
+
+  it("magazine extracts in page order; the book shown, ordered on SSA's WhatsApp", () => {
     expect(MAGAZINE.extracts.map((e) => e.page)).toEqual([6, 7, 33, 37]);
-    expect(SSA.showBook).toBe(false);
-    expect(waLink(SSA.whatsapp.wa, BOOK.message.fr)).toMatch(
-      /^https:\/\/wa\.me\/237621034348\?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20pr%C3%A9venu/,
+    expect(SSA.showBook).toBe(true);
+    expect(BOOK.author.fr).toBe("NGONO MBIDA JULES JOËL");
+    expect(BOOK.prices.map((p) => p.version)).toEqual(["numerique", "physique"]);
+    expect(bookMessage("numerique", "fr")).toBe(
+      "Bonjour, je souhaite commander le livre « QHSE : le choc du terrain » en version numérique (PDF par WhatsApp), à 5 000 FCFA.",
     );
+    expect(bookMessage("physique", "en")).toBe(
+      'Hello, I would like to order the book "QHSE : le choc du terrain", printed version, to order, at 7,500 FCFA.',
+    );
+    expect(waLink(SSA.whatsapp.wa, bookMessage("physique", "fr"))).toMatch(
+      /^https:\/\/wa\.me\/237621034348\?text=Bonjour%2C%20je%20souhaite%20commander%20le%20livre/,
+    );
+    // the payment numbers of the visual are never written on the site
+    const all = JSON.stringify({ BOOK, SPONSOR });
+    expect(all).not.toMatch(/657\s?099\s?795|674\s?934\s?232|Orange Money|MoMo/);
+  });
+
+  it("official sponsor APQHSE: visual, five points, a logo slot still empty", () => {
+    expect(SPONSOR.title.fr.replace(/[\u00a0\u202f]/g, " ")).toBe("Parrain officiel : APQHSE");
+    expect(SPONSOR.support).toHaveLength(5);
+    expect(SPONSOR.logo).toBeNull();
   });
 });

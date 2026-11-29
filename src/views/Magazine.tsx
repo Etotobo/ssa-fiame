@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
-import { BellRing, ShoppingBag, X } from "lucide-react";
+import { Check, ChevronDown, MessageCircle, ShoppingBag, X } from "lucide-react";
 import { ButtonLink, PageHero, Section, Steps } from "@/components/site/ui";
-import { BOOK, COMMON, MAGAZINE } from "@/site/content";
+import { BOOK, bookMessage, type BookVersion, COMMON, MAGAZINE } from "@/site/content";
 import { SSA, waLink, type Lang } from "@/site/ssa";
 
 const pageSrc = (n: number, mini = false) =>
@@ -87,43 +87,116 @@ function Extracts({ lang }: { lang: Lang }) {
   );
 }
 
-/** « À paraître »: shown only when SSA.showBook is true (SSA's go). */
+/** A list folded on phones (« Ce que vous allez découvrir »…): nothing cut. */
+function Fold({ title, items }: { title: string; items: string[] }) {
+  return (
+    <details className="group rounded-xl bg-white ring-1 ring-line">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 font-bold text-brand-deep">
+        {title}
+        <ChevronDown
+          className="h-5 w-5 shrink-0 text-brand transition-transform group-open:rotate-180"
+          aria-hidden
+        />
+      </summary>
+      <ul className="grid gap-2 px-4 pb-4">
+        {items.map((it) => (
+          <li key={it} className="flex gap-2">
+            <Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden />
+            <span>{it}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+/** The book (founder 29/11): shown while SSA.showBook is true. */
 function Book({ lang }: { lang: Lang }) {
+  const [version, setVersion] = useState<BookVersion>("numerique");
   return (
     <Section tone="soft" title={BOOK.label[lang]}>
-      <div className="mx-auto grid max-w-4xl items-center gap-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+      <div className="mx-auto grid max-w-5xl items-start gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <img
-          src="/sites/ssa/livre-qhse-couverture.webp"
-          alt={BOOK.coverAlt[lang]}
-          width={520}
-          height={785}
+          src="/sites/ssa/livre-qhse-presentation.webp"
+          alt={BOOK.visualAlt[lang]}
+          width={820}
+          height={913}
           loading="lazy"
-          className="mx-auto w-full max-w-[15rem] rounded-lg shadow-xl"
+          className="mx-auto w-full max-w-md rounded-xl shadow-xl"
         />
-        <div className="text-center md:text-left">
-          <h3 className="text-2xl font-extrabold leading-tight text-brand-deep">
+        <div>
+          <h3 className="text-center text-2xl font-extrabold leading-tight text-brand-deep md:text-left">
             {BOOK.title[lang]}
           </h3>
-          {BOOK.inFrench[lang] && <p className="mt-2 text-muted">{BOOK.inFrench[lang]}</p>}
-          <p className="mt-3 text-lg">
-            {BOOK.author[lang]} · {BOOK.publisher[lang]}
+          {BOOK.inFrench[lang] && (
+            <p className="mt-2 text-center text-muted md:text-left">{BOOK.inFrench[lang]}</p>
+          )}
+          <p className="mt-3 text-center text-lg md:text-left">
+            <strong>{BOOK.author[lang]}</strong>
+            <span className="block text-base text-muted">{BOOK.authorRole[lang]}</span>
           </p>
-          <ul className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
+          <p className="mt-3 text-center font-bold italic text-brand md:text-left">
+            {BOOK.motto[lang]}
+          </p>
+          <div className="mt-4 grid gap-3">
+            {BOOK.intro.map((p) => (
+              <p key={p.fr}>{p[lang]}</p>
+            ))}
+          </div>
+          <div className="mt-5 grid gap-3">
+            <Fold title={BOOK.learnTitle[lang]} items={BOOK.learn.map((x) => x[lang])} />
+            <Fold title={BOOK.forTitle[lang]} items={BOOK.for.map((x) => x[lang])} />
+            <details className="group rounded-xl bg-white ring-1 ring-line">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 font-bold text-brand-deep">
+                {BOOK.aboutTitle[lang]}
+                <ChevronDown
+                  className="h-5 w-5 shrink-0 text-brand transition-transform group-open:rotate-180"
+                  aria-hidden
+                />
+              </summary>
+              <p className="px-4 pb-4">{BOOK.about[lang]}</p>
+            </details>
+          </div>
+          <p className="mt-5 text-center font-semibold italic text-brand-deep">
+            {BOOK.quote[lang]}
+          </p>
+
+          {/* Prices, availability, then the order on SSA's WhatsApp */}
+          <ul className="mt-6 grid gap-2 sm:grid-cols-2">
             {BOOK.prices.map((p) => (
-              <li
-                key={p.label.fr}
-                className="rounded-full bg-yellow px-4 py-1.5 font-bold text-brand-deep"
-              >
-                {p.label[lang]} : {p.price[lang]}
+              <li key={p.version} className="rounded-2xl bg-yellow px-4 py-3 text-brand-deep">
+                <span className="block text-sm font-semibold">{p.label[lang]}</span>
+                <span className="text-xl font-extrabold">{p.price[lang]}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 font-semibold text-brand">{BOOK.release[lang]}</p>
-          <div className="mt-5">
-            <ButtonLink href={waLink(SSA.whatsapp.wa, BOOK.message[lang])}>
-              <BellRing className="h-5 w-5" aria-hidden /> {BOOK.button[lang]}
+          <p className="mt-3 text-center font-bold text-brand">{BOOK.release[lang]}</p>
+          <fieldset className="mt-4 rounded-2xl bg-white p-4 ring-1 ring-line">
+            <legend className="px-1 font-semibold text-brand-deep">{BOOK.choose[lang]}</legend>
+            <div className="grid gap-2">
+              {BOOK.prices.map((p) => (
+                <label key={p.version} className="flex min-h-11 cursor-pointer items-center gap-3">
+                  <input
+                    type="radio"
+                    name="book-version"
+                    value={p.version}
+                    checked={version === p.version}
+                    onChange={() => setVersion(p.version)}
+                    className="h-5 w-5 accent-[var(--color-brand)]"
+                  />
+                  <span>
+                    {p.label[lang]} · <strong>{p.price[lang]}</strong>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <ButtonLink
+              href={waLink(SSA.whatsapp.wa, bookMessage(version, lang))}
+              className="mt-4 w-full"
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden /> {BOOK.button[lang]}
             </ButtonLink>
-          </div>
+          </fieldset>
         </div>
       </div>
     </Section>
