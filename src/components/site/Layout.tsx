@@ -18,8 +18,8 @@ function Logo({ lang, light = false }: { lang: Lang; light?: boolean }) {
         <img
           src="/sites/ssa/ssa-embleme.webp"
           alt=""
-          width={200}
-          height={375}
+          width={207}
+          height={400}
           className="h-11 w-auto"
         />
       </span>

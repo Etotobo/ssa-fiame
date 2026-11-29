@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
 import { langOf, pageAt, pagePath, NAV_ORDER } from "./pages";
 import {
   BOOK,
@@ -15,6 +16,7 @@ import {
   REMINDER,
   slotTime,
   SPONSOR,
+  TECH_SUPPORT,
   standMessage,
   standOption,
   STANDS,
@@ -192,9 +194,28 @@ describe("SSA site settings", () => {
     expect(all).not.toMatch(/657\s?099\s?795|674\s?934\s?232|Orange Money|MoMo/);
   });
 
-  it("official sponsor APQHSE: visual, five points, a logo slot still empty", () => {
+  it("official sponsor APQHSE: visual, five points, its logo", () => {
     expect(SPONSOR.title.fr.replace(/[\u00a0\u202f]/g, " ")).toBe("Parrain officiel : APQHSE");
     expect(SPONSOR.support).toHaveLength(5);
-    expect(SPONSOR.logo).toBeNull();
+    expect(SPONSOR.logo).toBe("apqhse");
+    expect(existsSync(`public/sites/ssa/partenaires/${SPONSOR.logo}.webp`)).toBe(true);
+  });
+
+  it("MINEFOP: technical support, text only, never called a sponsor", () => {
+    const plain = (s: string) => s.replace(/[\u00a0\u202f]/g, " ");
+    expect(plain(TECH_SUPPORT.text.fr)).toBe(
+      "Avec l'accompagnement technique de la Délégation régionale de l'Emploi et de la Formation professionnelle du Littoral (MINEFOP)",
+    );
+    expect(TECH_SUPPORT.text.en).toMatch(/^With the technical support of .* \(MINEFOP\)$/);
+    expect(JSON.stringify(TECH_SUPPORT)).not.toMatch(/parrain|sponsor/i);
+    expect(TECH_SUPPORT.logo).toBeNull();
+  });
+
+  it("opening hours: Saturday 6 am to 8 pm, as in the programme", () => {
+    const plain = (s: string) => s.replace(/[\u00a0\u202f]/g, " ");
+    expect(plain(FIAME.dates.fr)).toBe(
+      "du 1er au 5 juin 2027, de 8 h à 18 h, samedi de 6 h à 20 h",
+    );
+    expect(plain(FIAME.dates.en)).toBe("1 to 5 June 2027, 8 am to 6 pm, Saturday 6 am to 8 pm");
   });
 });

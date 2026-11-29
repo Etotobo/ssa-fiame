@@ -98,6 +98,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/sites/ssa/favicon.png", type: "image/png" },
+      // SSA_logo_2026-11-29.jpg on white (founder 29/11)
+      { rel: "apple-touch-icon", href: "/sites/ssa/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,

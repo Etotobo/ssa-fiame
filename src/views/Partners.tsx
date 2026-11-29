@@ -8,6 +8,7 @@ import {
   PARTNERS,
   partnerMessage,
   SPONSOR,
+  TECH_SUPPORT,
 } from "@/site/content";
 import { mailLink, SSA, waLink, type Lang } from "@/site/ssa";
 
@@ -42,6 +43,8 @@ export function Partners({ lang }: { lang: Lang }) {
                   <img
                     src={`/sites/ssa/partenaires/${SPONSOR.logo}.webp`}
                     alt={SPONSOR.name[lang]}
+                    width={480}
+                    height={357}
                     className="max-h-16 max-w-full object-contain"
                   />
                 ) : (
@@ -67,6 +70,19 @@ export function Partners({ lang }: { lang: Lang }) {
               ))}
             </ul>
           </div>
+        </div>
+        {/* MINEFOP (founder 29/11): text only until its coat of arms is
+            authorised; TECH_SUPPORT.logo shows it beside the text */}
+        <div className="mx-auto mt-8 flex max-w-3xl items-center justify-center gap-4 rounded-2xl bg-white p-4 text-center ring-1 ring-line">
+          {TECH_SUPPORT.logo && (
+            <img
+              src={`/sites/ssa/partenaires/${TECH_SUPPORT.logo}.webp`}
+              alt=""
+              loading="lazy"
+              className="h-16 w-auto shrink-0 object-contain"
+            />
+          )}
+          <p className="font-semibold text-brand-deep">{TECH_SUPPORT.text[lang]}</p>
         </div>
       </Section>
 

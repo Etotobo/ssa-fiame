@@ -203,7 +203,12 @@ export const FIAME = {
     '"Circular economy, green innovation and sustainable jobs: the professions shaping the future"',
   ),
   datesLabel: t("Dates", "Dates"),
-  dates: t("du 1er au 5 juin 2027, de 8 h à 18 h", "1 to 5 June 2027, 8 am to 6 pm"),
+  // Day 5 (Saturday 5 June) runs 06:00-20:00 in the detailed programme of
+  // 24/11 (founder 29/11)
+  dates: t(
+    "du 1er au 5 juin 2027, de 8 h à 18 h, samedi de 6 h à 20 h",
+    "1 to 5 June 2027, 8 am to 6 pm, Saturday 6 am to 8 pm",
+  ),
   venueLabel: t("Lieu", "Venue"),
   // SSA's wording of 21/11 (the centre: Centre d'insertion des jeunes en
   // difficulté de Douala, CIJ)
@@ -874,7 +879,8 @@ export const SPONSOR = {
   title: t("Parrain officiel : APQHSE", "Official sponsor: APQHSE"),
   name: t("APQHSE", "APQHSE"),
   fullName: t("Cameroon QHSE Professional Association", "Cameroon QHSE Professional Association"),
-  logo: null as string | null,
+  // public/sites/ssa/partenaires/apqhse.webp (APQHSE_logo_2026-11-29.jpg, 480 px)
+  logo: "apqhse" as string | null,
   intro: t(
     "L'APQHSE parraine la FIAME 2027, 4ᵉ édition de la Foire Internationale aux Métiers de l'Environnement.",
     "APQHSE sponsors FIAME 2027, the 4th edition of the International Fair of Environmental Professions.",
@@ -900,6 +906,19 @@ export const SPONSOR = {
     "Visuel « Parrainage officiel : l'APQHSE parraine la FIAME 2027 », avec les logos de l'APQHSE et de la FIAME, du 1er au 5 juin 2027 à Douala",
     'Visual "Official sponsorship: APQHSE sponsors FIAME 2027", with the APQHSE and FIAME logos, 1 to 5 June 2027 in Douala',
   ),
+};
+
+// MINEFOP's regional delegation for the Littoral: an « accord de principe »
+// of 27/11 for technical support (founder 29/11). Text only under the
+// sponsor, never the word « parrain » for it; logo: the file name of
+// public/sites/ssa/partenaires/<logo>.webp once the coat of arms is
+// authorised (null = no image).
+export const TECH_SUPPORT = {
+  text: t(
+    "Avec l'accompagnement technique de la Délégation régionale de l'Emploi et de la Formation professionnelle du Littoral (MINEFOP)",
+    "With the technical support of the Littoral Regional Delegation of Employment and Vocational Training (MINEFOP)",
+  ),
+  logo: null as string | null,
 };
 
 // ---------------------------------------------------------------- detailed programme
