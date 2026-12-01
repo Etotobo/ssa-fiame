@@ -119,10 +119,11 @@ export function Contact({ lang }: { lang: Lang }) {
       </Section>
 
       <Section tone="soft" title={CONTACT.venueTitle[lang]} intro={FIAME.venue[lang]}>
-        {/* « Ouvrir dans Maps » (founder 21/11): hidden until SSA sends its
-            location; set SSA.mapsUrl (src/site/ssa.ts) to show it again. */}
+        {/* How to find the CIJ (SSA 30/11), then « Ouvrir dans Maps »
+            (SSA.mapsUrl, null hides it) */}
+        <p className="mx-auto max-w-2xl text-center text-[15px]">{FIAME.venueAccess[lang]}</p>
         {SSA.mapsUrl && (
-          <p className="text-center">
+          <p className="mt-4 text-center">
             <ButtonLink href={SSA.mapsUrl} look="outline">
               {FIAME.openInMaps[lang]}
             </ButtonLink>

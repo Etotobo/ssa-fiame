@@ -36,7 +36,12 @@ function Actions({ lang, onDark = false }: { lang: Lang; onDark?: boolean }) {
 export function Fiame({ lang }: { lang: Lang }) {
   const facts = [
     { icon: CalendarDays, label: FIAME.datesLabel[lang], value: FIAME.dates[lang] },
-    { icon: MapPin, label: FIAME.venueLabel[lang], value: FIAME.venue[lang] },
+    {
+      icon: MapPin,
+      label: FIAME.venueLabel[lang],
+      value: FIAME.venue[lang],
+      note: FIAME.venueAccess[lang],
+    },
     { icon: Ticket, label: lang === "fr" ? "Entrée" : "Admission", value: FIAME.free[lang] },
   ];
   return (
@@ -60,12 +65,12 @@ export function Fiame({ lang }: { lang: Lang }) {
                       {f.label}
                     </p>
                     <p className="mt-0.5 text-lg font-semibold text-brand-deep">{f.value}</p>
+                    {"note" in f && f.note && <p className="mt-1 text-[15px]">{f.note}</p>}
                   </div>
                 </li>
               ))}
             </ul>
-            {/* « Ouvrir dans Maps » (founder 21/11): hidden until SSA sends its
-                location; set SSA.mapsUrl (src/site/ssa.ts) to show it again. */}
+            {/* « Ouvrir dans Maps » (SSA.mapsUrl, null hides it) */}
             {SSA.mapsUrl && (
               <p className="mt-4 flex items-center gap-2 text-sm">
                 <MapPin className="h-4 w-4 text-brand" aria-hidden />
@@ -246,6 +251,46 @@ export function Fiame({ lang }: { lang: Lang }) {
           <p className="text-sm text-muted">{EXHIBIT.handledBy[lang]}</p>
         </div>
       </Section>
+
+      {/* The FIAME 2027 spot (founder 01/12): hidden until SSA.fiameSpot */}
+      {SSA.fiameSpot && (
+        <Section title={FIAME.spotTitle[lang]}>
+          <div className="mx-auto max-w-3xl">
+            {SSA.fiameSpot.kind === "file" ? (
+              <video
+                controls
+                preload="none"
+                playsInline
+                poster={SSA.fiameSpot.poster}
+                className="aspect-video w-full rounded-2xl bg-black shadow-md"
+              >
+                <source src={SSA.fiameSpot.src} />
+              </video>
+            ) : (
+              <a
+                href={`https://youtu.be/${SSA.fiameSpot.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative block overflow-hidden rounded-2xl shadow-md ring-1 ring-line"
+              >
+                <img
+                  src={`/sites/ssa/video-${SSA.fiameSpot.id}.webp`}
+                  alt={typo(lang, SSA.fiameSpot.title)}
+                  width={640}
+                  height={360}
+                  loading="lazy"
+                  className="block aspect-video w-full object-cover"
+                />
+                <span className="absolute inset-0 flex items-center justify-center bg-black/15 transition-colors group-hover:bg-black/25">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 shadow-lg">
+                    <Play className="ml-1 h-7 w-7 fill-brand text-brand" aria-hidden />
+                  </span>
+                </span>
+              </a>
+            )}
+          </div>
+        </Section>
+      )}
 
       <Section tone="soft" title={lang === "fr" ? "En vidéo" : "On video"}>
         <ul className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">

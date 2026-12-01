@@ -216,6 +216,12 @@ export const FIAME = {
     "Esplanade du complexe sportif du CIJ Douala, derrière la mairie de Douala 3ᵉ",
     "Esplanade of the CIJ Douala sports complex, behind Douala 3rd District Council",
   ),
+  // How to find it (SSA 30/11: the CIJ is not on the map), under the venue
+  venueAccess: t(
+    "Le CIJ se trouve entre la Mairie de Douala 3ᵉ (Logbaba) et Camtel ; seule une rue pavée le sépare de la mairie.",
+    "The CIJ lies between Douala 3rd District Council (Logbaba) and Camtel; only a paved street separates it from the council.",
+  ),
+  spotTitle: t("Le spot de la FIAME 2027", "The FIAME 2027 spot"),
   free: t("Entrée gratuite", "Free admission"),
   whyTitle: t("Pourquoi la FIAME ?", "Why FIAME?"),
   why: t(

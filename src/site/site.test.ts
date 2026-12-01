@@ -71,7 +71,7 @@ describe("SSA site settings", () => {
     }
   });
 
-  it("WhatsApp, catalogue and registration links; no map link until SSA sends one", () => {
+  it("WhatsApp, catalogue and registration links; the map link is SSA's location (01/12)", () => {
     expect(waLink(SSA.whatsapp.wa, partnerMessage("Or", "fr"))).toMatch(
       /^https:\/\/wa\.me\/237621034348\?text=Bonjour%2C%20je%20souhaite%20devenir%20partenaire/,
     );
@@ -88,7 +88,7 @@ describe("SSA site settings", () => {
         utm_content: place,
       });
     }
-    expect(SSA.mapsUrl).toBeNull();
+    expect(SSA.mapsUrl).toMatch(/^https:\/\/www\.google\.com\/maps\//);
     // SSA's LinkedIn link of 21/11, no tracking parameter
     expect(SSA.linkedinUrl).toBe(
       "https://www.linkedin.com/in/foire-internationale-aux-m%C3%A9tiers-de-l-environnemen-fiame-1a4567416/",
@@ -217,5 +217,22 @@ describe("SSA site settings", () => {
       "du 1er au 5 juin 2027, de 8 h à 18 h, samedi de 6 h à 20 h",
     );
     expect(plain(FIAME.dates.en)).toBe("1 to 5 June 2027, 8 am to 6 pm, Saturday 6 am to 8 pm");
+  });
+
+  it("venue: SSA's location as a long Google Maps link, the way to find the CIJ, no spot yet", () => {
+    expect(SSA.mapsUrl).toBe("https://www.google.com/maps/search/?api=1&query=4.037140%2C9.756440");
+    expect(SSA.mapsUrl).not.toMatch(/goo\.gl/);
+    const plain = (x: string) => x.replace(/[\u00a0\u202f]/g, " ");
+    expect(plain(FIAME.venueAccess.fr)).toBe(
+      "Le CIJ se trouve entre la Mairie de Douala 3ᵉ (Logbaba) et Camtel ; seule une rue pavée le sépare de la mairie.",
+    );
+    expect(plain(FIAME.venueAccess.en)).toMatch(
+      /^The CIJ lies between .*Camtel; only a paved street/,
+    );
+    // the venue's own wording is unchanged
+    expect(plain(FIAME.venue.fr)).toBe(
+      "Esplanade du complexe sportif du CIJ Douala, derrière la mairie de Douala 3ᵉ",
+    );
+    expect(SSA.fiameSpot).toBeNull();
   });
 });

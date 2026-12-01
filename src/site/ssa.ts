@@ -4,6 +4,9 @@
 
 export type Lang = "fr" | "en";
 
+export type FiameSpot =
+  { kind: "youtube"; id: string; title: string } | { kind: "file"; src: string; poster: string };
+
 export const SSA = {
   name: "Sanitation Safety Association",
   short: "SSA",
@@ -36,13 +39,20 @@ export const SSA = {
   // the questionnaire's one of 19/10 (« metiers »)
   linkedinUrl:
     "https://www.linkedin.com/in/foire-internationale-aux-m%C3%A9tiers-de-l-environnemen-fiame-1a4567416/",
-  // The venue on a map: null = no « Ouvrir dans Maps » at all, only the
-  // address in text (founder 21/11). When SSA sends its location, put the
-  // link here and the button comes back on FIAME 2027 and Contact.
-  mapsUrl: null as string | null,
+  // The venue on a map (null = no « Ouvrir dans Maps »). SSA's location of
+  // 30/11 (goo.gl/maps/kQDHdmGsvY3MjZPA9, resolved to 4.037140, 9.756440,
+  // next to the Mairie de Douala 3ᵉ in Logbaba; the CIJ itself is not on the
+  // map), written as a long Google Maps link: short goo.gl links may stop
+  // working.
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=4.037140%2C9.756440" as string | null,
   // The book « QHSE : le choc du terrain » on the Magazine page: shown
   // (founder 29/11). false hides it again.
   showBook: true as boolean,
+  // The FIAME 2027 spot (founder 01/12, expected this week): hidden while
+  // null. A YouTube video = { kind: "youtube", id, title } with its still in
+  // public/sites/ssa/video-<id>.webp, like the videos below; a file =
+  // { kind: "file", src, poster } served from public/sites/ssa/.
+  fiameSpot: null as FiameSpot | null,
   // YouTube videos (founder 21/11): a still and a link, no embedded player
   // (page weight). Titles as on YouTube.
   videos: [
