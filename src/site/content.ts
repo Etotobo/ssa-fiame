@@ -882,7 +882,8 @@ export const META: Record<string, { title: T; description: T }> = {
 // for word. No logo on its own yet: when it arrives, put its file in
 // public/sites/ssa/partenaires/ and its name (without .webp) in `logo`.
 export const SPONSOR = {
-  title: t("Parrain officiel : APQHSE", "Official sponsor: APQHSE"),
+  // two sponsors since 02/12 (APQHSE, MINEFOP)
+  title: t("Parrains officiels", "Official sponsors"),
   name: t("APQHSE", "APQHSE"),
   fullName: t("Cameroon QHSE Professional Association", "Cameroon QHSE Professional Association"),
   // public/sites/ssa/partenaires/apqhse.webp (APQHSE_logo_2026-11-29.jpg, 480 px)
@@ -891,7 +892,10 @@ export const SPONSOR = {
     "L'APQHSE parraine la FIAME 2027, 4ᵉ édition de la Foire Internationale aux Métiers de l'Environnement.",
     "APQHSE sponsors FIAME 2027, the 4th edition of the International Fair of Environmental Professions.",
   ),
-  supportTitle: t("Un soutien qui se matérialise par", "A support that takes the form of"),
+  supportTitle: t(
+    "Le soutien de l'APQHSE se matérialise par",
+    "APQHSE's support takes the form of",
+  ),
   support: [
     t("Sa caution morale et professionnelle", "Its moral and professional backing"),
     t(
@@ -914,17 +918,16 @@ export const SPONSOR = {
   ),
 };
 
-// MINEFOP's regional delegation for the Littoral: an « accord de principe »
-// of 27/11 for technical support (founder 29/11). Text only under the
-// sponsor, never the word « parrain » for it; logo: the file name of
-// public/sites/ssa/partenaires/<logo>.webp once the coat of arms is
-// authorised (null = no image).
-export const TECH_SUPPORT = {
-  text: t(
-    "Avec l'accompagnement technique de la Délégation régionale de l'Emploi et de la Formation professionnelle du Littoral (MINEFOP)",
-    "With the technical support of the Littoral Regional Delegation of Employment and Vocational Training (MINEFOP)",
+// MINEFOP's regional delegation for the Littoral, beside APQHSE in the
+// sponsors' list (founder 02/12; « accord de principe » of 27/11). Logo:
+// public/sites/ssa/partenaires/minefop.webp (MINEFOP_armoiries_2026-11-29.jpg,
+// 400 px). Replaces the former text-only technical-support line.
+export const MINEFOP = {
+  name: t(
+    "Délégation régionale de l'Emploi et de la Formation professionnelle du Littoral (MINEFOP)",
+    "Littoral Regional Delegation of Employment and Vocational Training (MINEFOP)",
   ),
-  logo: null as string | null,
+  logo: "minefop" as string | null,
 };
 
 // ---------------------------------------------------------------- detailed programme

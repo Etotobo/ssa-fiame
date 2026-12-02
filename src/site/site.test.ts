@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { langOf, pageAt, pagePath, NAV_ORDER } from "./pages";
 import {
   BOOK,
@@ -16,7 +16,7 @@ import {
   REMINDER,
   slotTime,
   SPONSOR,
-  TECH_SUPPORT,
+  MINEFOP,
   standMessage,
   standOption,
   STANDS,
@@ -195,20 +195,24 @@ describe("SSA site settings", () => {
   });
 
   it("official sponsor APQHSE: visual, five points, its logo", () => {
-    expect(SPONSOR.title.fr.replace(/[\u00a0\u202f]/g, " ")).toBe("Parrain officiel : APQHSE");
+    expect(SPONSOR.title.fr.replace(/[\u00a0\u202f]/g, " ")).toBe("Parrains officiels");
     expect(SPONSOR.support).toHaveLength(5);
     expect(SPONSOR.logo).toBe("apqhse");
     expect(existsSync(`public/sites/ssa/partenaires/${SPONSOR.logo}.webp`)).toBe(true);
   });
 
-  it("MINEFOP: technical support, text only, never called a sponsor", () => {
-    const plain = (s: string) => s.replace(/[\u00a0\u202f]/g, " ");
-    expect(plain(TECH_SUPPORT.text.fr)).toBe(
-      "Avec l'accompagnement technique de la Délégation régionale de l'Emploi et de la Formation professionnelle du Littoral (MINEFOP)",
+  it("MINEFOP: in the sponsors' list beside APQHSE, with its logo; the text-only line is gone", () => {
+    const plain = (x: string) => x.replace(/[\u00a0\u202f]/g, " ");
+    expect(plain(MINEFOP.name.fr)).toBe(
+      "Délégation régionale de l'Emploi et de la Formation professionnelle du Littoral (MINEFOP)",
     );
-    expect(TECH_SUPPORT.text.en).toMatch(/^With the technical support of .* \(MINEFOP\)$/);
-    expect(JSON.stringify(TECH_SUPPORT)).not.toMatch(/parrain|sponsor/i);
-    expect(TECH_SUPPORT.logo).toBeNull();
+    expect(MINEFOP.name.en).toMatch(/^Littoral Regional Delegation .* \(MINEFOP\)$/);
+    expect(MINEFOP.logo).toBe("minefop");
+    expect(existsSync(`public/sites/ssa/partenaires/${MINEFOP.logo}.webp`)).toBe(true);
+    expect(readFileSync("src/views/Partners.tsx", "utf8")).not.toMatch(/TECH_SUPPORT/);
+    expect(readFileSync("src/site/content.ts", "utf8")).not.toMatch(
+      /Avec l'accompagnement technique/,
+    );
   });
 
   it("opening hours: Saturday 6 am to 8 pm, as in the programme", () => {

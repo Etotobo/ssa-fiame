@@ -7,8 +7,8 @@ import {
   PARTNER_LIST,
   PARTNERS,
   partnerMessage,
+  MINEFOP,
   SPONSOR,
-  TECH_SUPPORT,
 } from "@/site/content";
 import { mailLink, SSA, waLink, type Lang } from "@/site/ssa";
 
@@ -37,27 +37,45 @@ export function Partners({ lang }: { lang: Lang }) {
             className="mx-auto w-full max-w-md rounded-xl shadow-xl"
           />
           <div>
-            <div className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-line">
-              <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-line">
-                {SPONSOR.logo ? (
-                  <img
-                    src={`/sites/ssa/partenaires/${SPONSOR.logo}.webp`}
-                    alt={SPONSOR.name[lang]}
-                    width={480}
-                    height={357}
-                    className="max-h-16 max-w-full object-contain"
-                  />
-                ) : (
-                  <span className="text-xl font-extrabold tracking-wide text-brand-deep">
-                    {SPONSOR.name[lang]}
-                  </span>
-                )}
-              </div>
-              <div>
-                <p className="text-lg font-extrabold text-brand-deep">{SPONSOR.name[lang]}</p>
-                <p className="text-sm text-muted">{SPONSOR.fullName[lang]}</p>
-              </div>
-            </div>
+            {/* The sponsors' list (founder 02/12): APQHSE, then MINEFOP */}
+            <ul className="grid gap-3">
+              <li className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-line">
+                <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-line">
+                  {SPONSOR.logo ? (
+                    <img
+                      src={`/sites/ssa/partenaires/${SPONSOR.logo}.webp`}
+                      alt={SPONSOR.name[lang]}
+                      width={480}
+                      height={357}
+                      className="max-h-16 max-w-full object-contain"
+                    />
+                  ) : (
+                    <span className="text-xl font-extrabold tracking-wide text-brand-deep">
+                      {SPONSOR.name[lang]}
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <p className="text-lg font-extrabold text-brand-deep">{SPONSOR.name[lang]}</p>
+                  <p className="text-sm text-muted">{SPONSOR.fullName[lang]}</p>
+                </div>
+              </li>
+              <li className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-line">
+                <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-line">
+                  {MINEFOP.logo && (
+                    <img
+                      src={`/sites/ssa/partenaires/${MINEFOP.logo}.webp`}
+                      alt=""
+                      width={400}
+                      height={516}
+                      loading="lazy"
+                      className="max-h-16 max-w-full object-contain"
+                    />
+                  )}
+                </div>
+                <p className="font-bold leading-snug text-brand-deep">{MINEFOP.name[lang]}</p>
+              </li>
+            </ul>
             <h3 className="mt-6 font-bold uppercase tracking-wide text-brand">
               {SPONSOR.supportTitle[lang]}
             </h3>
@@ -70,19 +88,6 @@ export function Partners({ lang }: { lang: Lang }) {
               ))}
             </ul>
           </div>
-        </div>
-        {/* MINEFOP (founder 29/11): text only until its coat of arms is
-            authorised; TECH_SUPPORT.logo shows it beside the text */}
-        <div className="mx-auto mt-8 flex max-w-3xl items-center justify-center gap-4 rounded-2xl bg-white p-4 text-center ring-1 ring-line">
-          {TECH_SUPPORT.logo && (
-            <img
-              src={`/sites/ssa/partenaires/${TECH_SUPPORT.logo}.webp`}
-              alt=""
-              loading="lazy"
-              className="h-16 w-auto shrink-0 object-contain"
-            />
-          )}
-          <p className="font-semibold text-brand-deep">{TECH_SUPPORT.text[lang]}</p>
         </div>
       </Section>
 
