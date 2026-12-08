@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { NAV_ORDER, pagePath } from "./pages";
 import { pageHead } from "./head";
-import { PLAUSIBLE_INIT, PLAUSIBLE_SRC } from "./analytics";
+import { PLAUSIBLE_HOST, PLAUSIBLE_INIT, PLAUSIBLE_SRC, plausibleLoader } from "./analytics";
 
 // Going live on ssa-fiame.cm (founder 08/12).
 const ROOT = readFileSync("src/routes/__root.tsx", "utf8");
@@ -58,7 +58,30 @@ describe("live on ssa-fiame.cm", () => {
 </script>`;
     expect(given).toContain(`src="${PLAUSIBLE_SRC}"`);
     expect(given).toContain(`<script>\n  ${PLAUSIBLE_INIT}\n</script>`);
-    expect(ROOT).toContain("{ src: PLAUSIBLE_SRC, async: true }, { children: PLAUSIBLE_INIT }");
+    expect(ROOT).toContain("scripts: [{ children: plausibleLoader() }]");
     expect(ROOT).not.toContain("script.js");
+  });
+
+  it("Plausible: loaded only on ssa-fiame.cm (founder 08/12, figures for SSA's partners)", () => {
+    expect(PLAUSIBLE_HOST).toBe("ssa-fiame.cm");
+    const run = (hostname: string) => {
+      const added: Record<string, unknown>[] = [];
+      const win: Record<string, any> = {};
+      new Function("location", "document", "window", "plausible", plausibleLoader().replace(/plausible\.init\(\)$/m, "window.plausible.init()").replace(/\(plausible\.q=plausible\.q/g, "(window.plausible.q=window.plausible.q").replace(/plausible\.init=plausible\.init/g, "window.plausible.init=window.plausible.init").replace(/plausible\.o=/g, "window.plausible.o="))(
+        { hostname },
+        { createElement: () => ({}), head: { appendChild: (s: Record<string, unknown>) => added.push(s) } },
+        win,
+        undefined,
+      );
+      return { added, win };
+    };
+    const live = run("ssa-fiame.cm");
+    expect(live.added).toEqual([{ async: true, src: PLAUSIBLE_SRC }]);
+    expect(typeof live.win.plausible).toBe("function");
+    for (const other of ["www.ssa-fiame.cm", "ssa-fiame.acceptit.cm", "ssa-fiame.lovable.app", "id-preview--x.lovable.app", "localhost"]) {
+      const r = run(other);
+      expect(r.added).toHaveLength(0);
+      expect(r.win.plausible).toBeUndefined();
+    }
   });
 });

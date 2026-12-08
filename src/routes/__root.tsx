@@ -19,7 +19,7 @@ import { ButtonLink } from "@/components/site/ui";
 import { COMMON } from "@/site/content";
 import { langOf, pagePath } from "@/site/pages";
 import { SSA } from "@/site/ssa";
-import { PLAUSIBLE_INIT, PLAUSIBLE_SRC } from "@/site/analytics";
+import { plausibleLoader } from "@/site/analytics";
 
 // The site's colours as CSS variables (src/site/ssa.ts).
 const themeVars = {
@@ -96,8 +96,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // 404 page (NotFoundComponent) and the server error page keep noindex.
     ],
     // Privacy-friendly analytics by Plausible (stats.agenda.cm, site
-    // ssa-fiame.cm): the founder's code, exactly (src/site/analytics.ts).
-    scripts: [{ src: PLAUSIBLE_SRC, async: true }, { children: PLAUSIBLE_INIT }],
+    // ssa-fiame.cm): the founder's code, exactly, loaded only on ssa-fiame.cm
+    // (src/site/analytics.ts).
+    scripts: [{ children: plausibleLoader() }],
     links: [
       {
         rel: "stylesheet",
