@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { NAV_ORDER, pagePath } from "./pages";
 import { pageHead } from "./head";
-import { PLAUSIBLE, plausibleLoader } from "./analytics";
+import { PLAUSIBLE_INIT, PLAUSIBLE_SRC } from "./analytics";
 
 // Going live on ssa-fiame.cm (founder 08/12).
 const ROOT = readFileSync("src/routes/__root.tsx", "utf8");
@@ -49,27 +49,16 @@ describe("live on ssa-fiame.cm", () => {
     expect(robots).toContain("Sitemap: https://ssa-fiame.cm/sitemap.xml");
   });
 
-  it("Plausible: stats.agenda.cm, site ssa-fiame.cm, added only on ssa-fiame.cm", () => {
-    expect(PLAUSIBLE).toEqual({
-      host: "ssa-fiame.cm",
-      domain: "ssa-fiame.cm",
-      src: "https://stats.agenda.cm/js/script.js",
-    });
-    const js = plausibleLoader();
-    const run = (hostname: string) => {
-      const added: Record<string, unknown>[] = [];
-      const el = { setAttribute(k: string, v: string) { (this as Record<string, unknown>)[k] = v; } };
-      new Function("location", "document", js)(
-        { hostname },
-        { createElement: () => ({ ...el }), head: { appendChild: (s: Record<string, unknown>) => added.push(s) } },
-      );
-      return added;
-    };
-    expect(run("ssa-fiame.cm")).toHaveLength(1);
-    expect(run("ssa-fiame.cm")[0]).toMatchObject({ src: PLAUSIBLE.src, "data-domain": "ssa-fiame.cm", defer: true });
-    for (const other of ["ssa-fiame.acceptit.cm", "www.ssa-fiame.cm", "ssa-fiame.lovable.app", "localhost"]) {
-      expect(run(other)).toHaveLength(0);
-    }
-    expect(ROOT).toContain("plausibleLoader()");
+  it("Plausible: the founder's code (08/12), exactly, in the head", () => {
+    // The code given by the founder, as Plausible CE shows it for ssa-fiame.cm.
+    const given = `<script async src="https://stats.agenda.cm/js/pa-mCqT3ECNE4S1GxWQSifyP.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>`;
+    expect(given).toContain(`src="${PLAUSIBLE_SRC}"`);
+    expect(given).toContain(`<script>\n  ${PLAUSIBLE_INIT}\n</script>`);
+    expect(ROOT).toContain("{ src: PLAUSIBLE_SRC, async: true }, { children: PLAUSIBLE_INIT }");
+    expect(ROOT).not.toContain("script.js");
   });
 });
