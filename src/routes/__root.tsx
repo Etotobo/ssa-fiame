@@ -19,6 +19,7 @@ import { ButtonLink } from "@/components/site/ui";
 import { COMMON } from "@/site/content";
 import { langOf, pagePath } from "@/site/pages";
 import { SSA } from "@/site/ssa";
+import { plausibleLoader } from "@/site/analytics";
 
 // The site's colours as CSS variables (src/site/ssa.ts).
 const themeVars = {
@@ -34,6 +35,8 @@ function NotFoundComponent() {
   const lang = langOf(pathname);
   return (
     <Layout lang={lang} page={null}>
+      {/* A missing page is never indexed (React 19 moves this meta into <head>). */}
+      <meta name="robots" content="noindex, nofollow" />
       <div className="px-4 py-24 text-center">
         <h1 className="text-3xl font-extrabold text-brand-deep">{COMMON.notFoundTitle[lang]}</h1>
         <p className="mt-3 text-muted">{COMMON.notFoundBody[lang]}</p>
@@ -89,9 +92,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: SSA.colors.brandDeep },
-      // Preview: nothing is indexed until the site goes live (founder 21/11).
-      { name: "robots", content: "noindex, nofollow" },
+      // Live on ssa-fiame.cm (founder 08/12): the pages are indexed; the
+      // 404 page (NotFoundComponent) and the server error page keep noindex.
     ],
+    // Visits on stats.agenda.cm, only on ssa-fiame.cm (src/site/analytics.ts).
+    scripts: [{ children: plausibleLoader() }],
     links: [
       {
         rel: "stylesheet",

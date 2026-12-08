@@ -13,6 +13,7 @@ export function pageHead(key: PageKey, lang: Lang) {
       { property: "og:title", content: m.title[lang] },
       { property: "og:description", content: m.description[lang] },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: url(lang) },
       { property: "og:locale", content: lang === "fr" ? "fr_FR" : "en_GB" },
       { property: "og:image", content: `https://${SSA.domain}/sites/ssa/fiame-affiche.webp` },
     ],

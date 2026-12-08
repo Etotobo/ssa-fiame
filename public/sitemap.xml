@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ssa-fiame.cm/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/en</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/a-propos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/a-propos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/a-propos"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/a-propos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/a-propos"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/fiame-2027</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/fiame-2027"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en/fiame-2027"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/fiame-2027"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/en/fiame-2027</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/fiame-2027"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en/fiame-2027"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/fiame-2027"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/exposants</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/exposants"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en/exhibitors"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/exposants"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/en/exhibitors</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/exposants"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en/exhibitors"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/exposants"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/magazine</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/magazine"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en/magazine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/magazine"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/en/magazine</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/magazine"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en/magazine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/magazine"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/partenaires</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/partenaires"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en/partners"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/partenaires"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/en/partners</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/partenaires"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en/partners"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/partenaires"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/contact"/>
+  </url>
+  <url>
+    <loc>https://ssa-fiame.cm/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ssa-fiame.cm/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssa-fiame.cm/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssa-fiame.cm/contact"/>
+  </url>
+</urlset>
