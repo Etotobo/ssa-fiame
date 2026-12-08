@@ -35,7 +35,9 @@ function NotFoundComponent() {
   const lang = langOf(pathname);
   return (
     <Layout lang={lang} page={null}>
-      {/* A missing page is never indexed (React 19 moves this meta into <head>). */}
+      {/* A missing page is never indexed, and has its own tab title (founder
+          08/12); React 19 moves both into <head>. */}
+      <title>{COMMON.notFoundTitle[lang]}</title>
       <meta name="robots" content="noindex, nofollow" />
       <div className="px-4 py-24 text-center">
         <h1 className="text-3xl font-extrabold text-brand-deep">{COMMON.notFoundTitle[lang]}</h1>
