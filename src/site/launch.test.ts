@@ -77,11 +77,11 @@ describe("live on ssa-fiame.cm", () => {
     };
     const live = run("ssa-fiame.cm");
     expect(live.added).toEqual([{ async: true, src: PLAUSIBLE_SRC }]);
-    expect(typeof live.win.plausible).toBe("function");
+    expect(typeof live.win["plausible"]).toBe("function");
     for (const other of ["www.ssa-fiame.cm", "ssa-fiame.acceptit.cm", "ssa-fiame.lovable.app", "id-preview--x.lovable.app", "localhost"]) {
       const r = run(other);
       expect(r.added).toHaveLength(0);
-      expect(r.win.plausible).toBeUndefined();
+      expect(r.win["plausible"]).toBeUndefined();
     }
   });
 });
