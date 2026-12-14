@@ -201,6 +201,22 @@ describe("SSA site settings", () => {
     expect(existsSync(`public/sites/ssa/partenaires/${SPONSOR.logo}.webp`)).toBe(true);
   });
 
+  it("ACONOQ (founder 14/12): institutional partner with its logo and full name as alt, never a sponsor", () => {
+    const plain = (x: string) => x.replace(/[\u00a0\u202f]/g, " ");
+    const i = PARTNER_LIST.findIndex((p) => p.logo === "aconoq");
+    expect(i).toBeGreaterThan(-1);
+    const a = PARTNER_LIST[i]!;
+    expect(PARTNER_LIST[i - 1]!.logo).toBe("minpmeesa");
+    for (const l of ["fr", "en"] as const) {
+      expect(plain(a.alt![l])).toBe("Agence congolaise de normalisation et de la qualité");
+      expect(plain(a.name[l])).toBe("Agence congolaise de normalisation et de la qualité (ACONOQ)");
+      expect(a.description).toBeUndefined();
+    }
+    expect(existsSync("public/sites/ssa/partenaires/aconoq.webp")).toBe(true);
+    expect(SPONSOR.name.fr).toBe("APQHSE");
+    expect(JSON.stringify([SPONSOR, MINEFOP])).not.toMatch(/ACONOQ|congolaise/i);
+  });
+
   it("MINEFOP: in the sponsors' list beside APQHSE, with its logo; the text-only line is gone", () => {
     const plain = (x: string) => x.replace(/[\u00a0\u202f]/g, " ");
     expect(plain(MINEFOP.name.fr)).toBe(

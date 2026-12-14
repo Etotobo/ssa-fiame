@@ -151,7 +151,7 @@ export function Partners({ lang }: { lang: Lang }) {
                 {p.logo ? (
                   <img
                     src={`/sites/ssa/partenaires/${p.logo}.webp`}
-                    alt=""
+                    alt={p.alt ? p.alt[lang] : ""}
                     loading="lazy"
                     className="max-h-24 max-w-full object-contain"
                   />

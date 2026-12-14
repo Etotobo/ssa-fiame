@@ -788,7 +788,10 @@ export function partnerMessage(pack: string, lang: Lang): string {
     : `Hello, I would like to become a FIAME 2027 partner. Package I am interested in: ${pack}. My company or organisation: `;
 }
 
-export const PARTNER_LIST: { name: T; logo: string | null; description?: T }[] = [
+// `alt`: the logo's text alternative when it must name the partner (ACONOQ,
+// founder 14/12); without it the logo stays decorative (alt="") since the
+// name is printed under it.
+export const PARTNER_LIST: { name: T; logo: string | null; alt?: T; description?: T }[] = [
   {
     name: t("Délégation régionale du MINEPDED", "Regional Delegation of MINEPDED"),
     logo: "minepded",
@@ -801,6 +804,20 @@ export const PARTNER_LIST: { name: T; logo: string | null; description?: T }[] =
   {
     name: t("Délégation départementale du MINPMEESA", "Divisional Delegation of MINPMEESA"),
     logo: "minpmeesa",
+  },
+  // ACONOQ (founder 14/12): an institutional partner, never « parrain » (APQHSE
+  // stays the only official sponsor). Logo: public/sites/ssa/partenaires/
+  // aconoq.webp (Logo-ACONOQ_recu-SSA_2026-12-11.jpg, 786×435 -> 480×266)
+  {
+    name: t(
+      "Agence congolaise de normalisation et de la qualité (ACONOQ)",
+      "Agence congolaise de normalisation et de la qualité (ACONOQ)",
+    ),
+    logo: "aconoq",
+    alt: t(
+      "Agence congolaise de normalisation et de la qualité",
+      "Agence congolaise de normalisation et de la qualité",
+    ),
   },
   { name: t("Safety Engineering SARL", "Safety Engineering SARL"), logo: "safety-engineering" },
   { name: t("IFPI-SE", "IFPI-SE"), logo: "ifpi-se" },
